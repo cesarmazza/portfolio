@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>César Mazza - Portfolio Pessoal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#111827',
+                        'dark-surface': '#1f2937',
+                        'light-bg': '#f9fafb',
+                        'light-surface': '#ffffff'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/estilo.css">
+	<style>
+	.btn-whatsapp a {
+
+ color:#fff; 
+ text-decoration:none; 
+ display:block; 
+}
+
+.btn-whatsapp {
+    
+    position:fixed; 
+    right:75px; 
+    bottom:30px; 
+    transform: translate(-50%, -50%);  
+    background-color:rgb(37, 211, 102); 
+    width:60px; height:60px; 
+    text-align:center; 
+    line-height:58px; 
+    font-size:1.8em; 
+    color:#ffffff; 
+    font-weight:100; 
+    border-radius:50%; 
+}
+
+.btn-whatsapp:before,
+.btn-whatsapp:after
+
+{
+
+ content: '';
+    display:block;
+    position: absolute;
+    border-radius:50%;
+    border:1px solid #25d366;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    top: -20px;
+    animation: animate 1.5s linear infinite;
+    opacity:0;
+    backface-visibility:hidden;    
+}
+
+.pulsaDelay:after { animation-delay: .5s; }
+
+@keyframes animate {
+
+
+   0%   { transform: scale(0.5); opacity:0; }
+   50%  { opacity:1; }
+   100% { transform: scale(1.2); opacity:0; }
+
+}
+	</style>
+	
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white">
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-white dark:bg-gray-800 shadow-md transition-colors duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                César Mazza
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link capitalize font-medium transition-colors duration-200 hover:text-blue-600">home</a>
+                <a href="#about" class="nav-link capitalize font-medium transition-colors duration-200 hover:text-blue-600">sobre</a>
+                <a href="#skills" class="nav-link capitalize font-medium transition-colors duration-200 hover:text-blue-600">habilidades</a>
+                <a href="#projects" class="nav-link capitalize font-medium transition-colors duration-200 hover:text-blue-600">projetos</a>
+                <a href="https://wa.me/5511991881717?text=Olá, vi seu portfólio e quero um orçamento" target="_blank">
+					Falar no WhatsApp
+				</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="themeToggle" class="theme-toggle p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200">
+                    <i class="fas fa-moon text-gray-700 dark:text-gray-300"></i>
+                </button>
+
+                <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="hidden md:block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition-all duration-200">
+                    Contato
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuButton" class="md:hidden p-2">
+                    <i class="fas fa-bars text-gray-700 dark:text-gray-300 text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+
+		<div id="mobileMenu" class="mobile-menu hidden md:hidden bg-white dark:bg-gray-800 px-4 py-6">
+		
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="nav-link capitalize font-medium text-left py-2">home</a>
+                <a href="#about" class="nav-link capitalize font-medium text-left py-2">about</a>
+                <a href="#skills" class="nav-link capitalize font-medium text-left py-2">skills</a>
+                <a href="#projects" class="nav-link capitalize font-medium text-left py-2">projects</a>
+                <a href="#contact" class="nav-link capitalize font-medium text-left py-2">contact</a>
+                <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-full font-medium mt-4">
+                    Contact Me
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-20 pb-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Olá, eu sou <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">César Mazza</span>
+                    </h1>
+                    <p class="text-xl lg:text-2xl mb-8 text-gray-600 dark:text-gray-300">
+                        Desenvolvedor Full-Stack focado em soluções modernas e eficientes para web
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-full font-medium hover:shadow-lg transition-all duration-200 flex items-center justify-center">
+                            Meus Projetos
+                            <i class="fas fa-chevron-down ml-2"></i>
+                        </button> <!--
+                        <button onclick="window.open('https://example.com/resume.pdf', '_blank')" class="border-2 px-8 py-3 rounded-full font-medium flex items-center justify-center transition-all duration-200 border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500">
+                            <i class="fas fa-download mr-2"></i>
+                            Download CV
+                        </button> -->
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-80 h-80 rounded-full overflow-hidden border-8 border-white dark:border-gray-800 shadow-2xl">
+                            <img src="img/cesarmazza.png" alt="César Mazza" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-full font-bold">
+                            Full-Stack Dev
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-12 text-center">Sobre Mim</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-lg mb-6 text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Sou um desenvolvedor full-stack com mais de 5 anos de experiência criando aplicações web escaláveis e performáticas. 
+                        Minha paixão está em transformar ideias complexas em soluções simples e elegantes que resolvem problemas reais.
+                    </p>
+                    <p class="text-lg mb-8 text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Tenho experiência trabalhando com startups e empresas estabelecidas, sempre buscando entregar código de alta qualidade 
+                        e manter boas práticas de desenvolvimento.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-600"></i>
+                            <span>cesarmazza@gmail.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-600"></i>
+                            <span>+55 (11) 99188-1717</span>
+                        </div>
+                        <div class="flex items-center col-span-2">
+                            <i class="fas fa-map-marker-alt mr-3 text-blue-600"></i>
+                            <span>Atibaia - São Paulo, Brasil</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8 rounded-2xl bg-gray-100 dark:bg-gray-800">
+                    <h3 class="text-2xl font-bold mb-6">Estatísticas</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">10+</div>
+                            <div class="text-gray-600 dark:text-gray-300">Projetos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600">5+</div>
+                            <div class="text-gray-600 dark:text-gray-300">Anos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">20+</div>
+                            <div class="text-gray-600 dark:text-gray-300">Clientes</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-orange-600">100%</div>
+                            <div class="text-gray-600 dark:text-gray-300">Satisfação</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Skills Section -->
+<section id="skills" class="py-16">
+  <div class="container mx-auto px-4">
+    <h2 class="text-4xl font-bold mb-12 text-center">Habilidades</h2>
+
+    <!-- Habilidades Técnicas -->
+    <div class="mb-16">
+      <h3 class="text-2xl font-bold mb-8 text-center">Habilidades Técnicas</h3>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="space-y-3">
+          <div class="flex justify-between">
+            <span class="font-medium">HTML5</span>
+            <span class="text-gray-600 dark:text-gray-300">95%</span>
+          </div>
+          <div class="h-3 rounded-full bg-gray-200 dark:bg-gray-700">
+            <div class="h-full bg-gradient-to-r from-blue-600 to-purple-600 rounded-full skill-bar" data-width="95%" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex justify-between">
+            <span class="font-medium">CSS3</span>
+            <span class="text-gray-600 dark:text-gray-300">90%</span>
+          </div>
+          <div class="h-3 rounded-full bg-gray-200 dark:bg-gray-700">
+            <div class="h-full bg-gradient-to-r from-blue-600 to-purple-600 rounded-full skill-bar" data-width="90%" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex justify-between">
+            <span class="font-medium">JavaScript</span>
+            <span class="text-gray-600 dark:text-gray-300">85%</span>
+          </div>
+          <div class="h-3 rounded-full bg-gray-200 dark:bg-gray-700">
+            <div class="h-full bg-gradient-to-r from-blue-600 to-purple-600 rounded-full skill-bar" data-width="85%" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex justify-between">
+            <span class="font-medium">PHP</span>
+            <span class="text-gray-600 dark:text-gray-300">80%</span>
+          </div>
+          <div class="h-3 rounded-full bg-gray-200 dark:bg-gray-700">
+            <div class="h-full bg-gradient-to-r from-blue-600 to-purple-600 rounded-full skill-bar" data-width="80%" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex justify-between">
+            <span class="font-medium">C#</span>
+            <span class="text-gray-600 dark:text-gray-300">70%</span>
+          </div>
+          <div class="h-3 rounded-full bg-gray-200 dark:bg-gray-700">
+            <div class="h-full bg-gradient-to-r from-blue-600 to-purple-600 rounded-full skill-bar" data-width="70%" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex justify-between">
+            <span class="font-medium">MySQL</span>
+            <span class="text-gray-600 dark:text-gray-300">80%</span>
+          </div>
+          <div class="h-3 rounded-full bg-gray-200 dark:bg-gray-700">
+            <div class="h-full bg-gradient-to-r from-blue-600 to-purple-600 rounded-full skill-bar" data-width="80%" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+	<!-- Tecnologias e Ferramentas -->
+	<div class="mb-16">
+	  <h3 class="text-2xl font-bold mb-8 text-center">Tecnologias e Ferramentas</h3>
+	  <div class="flex flex-wrap justify-center gap-8 text-gray-700 dark:text-gray-300">
+
+		<div class="flex flex-col items-center">
+		  <i class="fab fa-bootstrap text-4xl mb-2 text-purple-600"></i>
+		  <span>Bootstrap</span>
+		</div>
+
+		<div class="flex flex-col items-center">
+		  <i class="fab fa-react text-4xl mb-2 text-cyan-500"></i>
+		  <span>React</span>
+		</div>
+
+		<div class="flex flex-col items-center">
+		  <i class="fab fa-node-js text-4xl mb-2 text-green-600"></i>
+		  <span>Node.js</span>
+		</div>
+
+		<div class="flex flex-col items-center">
+		  <i class="fas fa-server text-4xl mb-2 text-gray-500"></i>
+		  <span>Express</span>
+		</div>
+
+		<div class="flex flex-col items-center">
+		  <i class="fas fa-leaf text-4xl mb-2 text-green-700"></i>
+		  <span>MongoDB</span>
+		</div>
+
+		<div class="flex flex-col items-center">
+		  <i class="fab fa-git-alt text-4xl mb-2 text-orange-500"></i>
+		  <span>Git</span>
+		</div>
+
+		<div class="flex flex-col items-center">
+		  <i class="fab fa-github text-4xl mb-2 text-gray-800 dark:text-gray-100"></i>
+		  <span>GitHub</span>
+		</div>
+
+		<div class="flex flex-col items-center">
+		  <i class="fas fa-cloud-upload-alt text-4xl mb-2 text-blue-500"></i>
+		  <span>Vercel</span>
+		</div>
+
+		<div class="flex flex-col items-center">
+		  <i class="fas fa-chart-line text-4xl mb-2 text-indigo-500"></i>
+		  <span>Chart.js</span>
+		</div>
+
+	  </div>
+	</div>
+
+
+    <!-- Atualmente Aprendendo -->
+    <div>
+      <h3 class="text-2xl font-bold mb-8 text-center">Atualmente Aprendendo</h3>
+      <div class="flex flex-wrap justify-center gap-6 text-gray-700 dark:text-gray-300">
+        <div class="flex flex-col items-center">
+          <i class="fab fa-docker text-4xl mb-2"></i>
+          <span>Docker</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <i class="fab fa-js text-4xl mb-2"></i>
+          <span>TypeScript</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <i class="fas fa-database text-4xl mb-2"></i>
+          <span>APIs REST</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <i class="fas fa-cogs text-4xl mb-2"></i>
+          <span>Arquitetura MVC</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Projects Section -->
+<section id="projects" class="py-16">
+  <div class="container mx-auto px-4">
+    <h2 class="text-4xl font-bold mb-12 text-center">Projetos Destaque</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- CARD GENÉRICO -->
+      <div class="project-card rounded-2xl overflow-hidden shadow-xl transition-transform duration-300 bg-white dark:bg-gray-800 flex flex-col">
+        <img src="img/finan.png" alt="Controle Financeiro Pessoal" class="w-full h-48 object-cover">
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="text-xl font-bold mb-3">Controle Financeiro Pessoal</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4 flex-grow">
+            Um aplicativo prático e intuitivo para organizar suas finanças pessoais, permitindo registrar entradas e saídas, visualizar seu saldo e acompanhar suas movimentações de forma simples e acessível.
+          </p>
+
+          <!-- Rodapé fixo -->
+          <div class="mt-auto">
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">HTML5</span>
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">CSS3</span>
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">JavaScript</span>
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">LocalStorage</span>
+            </div>
+
+            <div class="flex space-x-6">
+              <a href="projetos/finan.html" class="flex items-center text-blue-600 hover:text-blue-800 dark:hover:text-blue-400 font-medium">
+                Live Demo <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+              </a>
+			  <!--
+              <a href="#" class="flex items-center text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 font-medium">
+                Código <i class="fab fa-github ml-1 text-xs"></i>
+              </a> -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="project-card rounded-2xl overflow-hidden shadow-xl transition-transform duration-300 bg-white dark:bg-gray-800 flex flex-col">
+        <img src="img/snake.png" alt="Jogo da Cobrinha" class="w-full h-48 object-cover">
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="text-xl font-bold mb-3">Jogo da Cobrinha</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4 flex-grow">
+            Jogo da Cobrinha 🐍 — uma recriação moderna e divertida do clássico Snake Game, com visual colorido, controles simples e jogabilidade fluida.
+          </p>
+
+          <div class="mt-auto">
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">HTML5</span>
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">CSS3</span>
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">JavaScript</span>
+            </div>
+
+            <div class="flex space-x-6">
+              <a href="projetos/snake.html" class="flex items-center text-blue-600 hover:text-blue-800 dark:hover:text-blue-400 font-medium">
+                Live Demo <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+              </a>
+			  <!--
+              <a href="#" class="flex items-center text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 font-medium">
+                Código <i class="fab fa-github ml-1 text-xs"></i>
+              </a> -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="project-card rounded-2xl overflow-hidden shadow-xl transition-transform duration-300 bg-white dark:bg-gray-800 flex flex-col">
+        <img src="img/clima.png" alt="App Clima" class="w-full h-48 object-cover">
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="text-xl font-bold mb-3">Clima Agora</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4 flex-grow">
+            Um aplicativo moderno e fácil de usar que exibe as condições climáticas em tempo real da sua cidade, incluindo temperatura, umidade e velocidade do vento, com visual limpo e informações atualizadas automaticamente.
+          </p>
+
+          <div class="mt-auto">
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">React</span>
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">OpenWeather API</span>
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">Chart.js</span>
+            </div>
+
+            <div class="flex space-x-6">
+              <a href="projetos/clima.html" class="flex items-center text-blue-600 hover:text-blue-800 dark:hover:text-blue-400 font-medium">
+                Live Demo <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+              </a>
+			  <!--
+              <a href="#" class="flex items-center text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 font-medium">
+                Código <i class="fab fa-github ml-1 text-xs"></i>
+              </a> -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-12 text-center">Entre em Contato</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="rounded-2xl p-8 bg-white dark:bg-gray-800 shadow-xl">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">Vamos conversar!</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-8">
+                                Estou sempre aberto a novas oportunidades e colaborações. 
+                                Envie-me uma mensagem e vamos transformar suas ideias em realidade!
+                            </p>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope w-6 h-6 mr-4 text-blue-600"></i>
+                                    <span>cesarmazza@gmail.com</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone w-6 h-6 mr-4 text-blue-600"></i>
+                                    <span>+55 (11) 99188-1717</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt w-6 h-6 mr-4 text-blue-600"></i>
+                                    <span>Atibaia - São Paulo, Brasil</span>
+                                </div>
+                            </div><!--
+                            <div class="flex space-x-4 mt-8">
+                                <a href="#" class="p-3 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-200">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+								
+                                <a href="#" class="p-3 rounded-full bg-gray-800 text-white hover:bg-gray-900 transition-colors duration-200">
+                                    <i class="fab fa-github"></i>
+                                </a> 
+
+                            </div>--!>
+                        </div>
+                        <div>
+                            <form class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Nome</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Seu nome">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Email</label>
+                                    <input type="email" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="seu@email.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Mensagem</label>
+                                    <textarea rows="4" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Sua mensagem..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Enviar Mensagem
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!--Botão whatsapp-->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+<a href="https://wa.me/5511991881717?text=Olá, vi seu portfólio e quero um orçamento" target="_blank">
+    <div class="btn-whatsapp pulsaDelay"><i class="fa fa-whatsapp"></i></div>
+</a>
+<!--Botão whatsapp-->
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-100 dark:bg-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-600 dark:text-gray-300">
+                © 2024 César Mazza. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+	<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or respect OS preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            html.classList.add('dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun text-gray-300"></i>';
+        } else {
+            themeToggle.innerHTML = '<i class="fas fa-moon text-gray-700"></i>';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun text-gray-300"></i>';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon text-gray-700"></i>';
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+		const mobileMenu = document.getElementById('mobileMenu');
+
+		mobileMenuButton.addEventListener('click', () => {
+			mobileMenu.classList.toggle('hidden');
+		});
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                mobileMenuButton.querySelector('i').className = 'fas fa-bars text-gray-700 dark:text-gray-300 text-xl';
+            });
+        });
+        
+        // Active section highlighting
+        const sections = ['home', 'about', 'skills', 'projects', 'contact'];
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const { offsetTop, offsetHeight } = section;
+                    if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Animate skill bars when they come into view
+        const skillBars = document.querySelectorAll('.skill-bar');
+        const animateSkillBars = () => {
+            skillBars.forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateSkillBars);
+        // Trigger once on load
+        setTimeout(animateSkillBars, 100);
+        
+        // Form submission
+        (function() {
+			emailjs.init("uJ9-Irpb0A3jvG855"); // Substitua pelo seu ID do EmailJS
+		})();
+
+		const forms = document.querySelectorAll('form');
+
+		forms.forEach(form => {
+			form.addEventListener('submit', (e) => {
+				e.preventDefault();
+
+				const formData = new FormData(form);
+				const data = {
+					name: formData.get('nome'),          // corresponde ao {{name}}
+					time: new Date().toLocaleString(),   // adiciona automaticamente o {{time}}
+					message: formData.get('mensagem')    // corresponde ao {{message}}
+				};
+				// Envio pelo EmailJS
+				emailjs.send("service_n7i7b9t", "template_gu05cj6", data)
+					.then(() => {
+						alert('Mensagem enviada com sucesso! Entrarei em contato em breve.');
+						form.reset();
+					})
+					.catch((error) => {
+						console.error('Erro ao enviar:', error);
+						alert('Ocorreu um erro ao enviar a mensagem. Tente novamente.');
+					});
+			});
+		});
+    </script>
+	<script>
+		const mobileMenuButton = document.getElementById('mobileMenuButton');
+		const mobileMenu = document.getElementById('mobileMenu');
+
+		// Alterna o menu ao clicar no botão
+		mobileMenuButton.addEventListener('click', () => {
+			mobileMenu.classList.toggle('hidden');
+		});
+
+		// Fecha o menu ao clicar em qualquer link dentro dele
+		const menuLinks = mobileMenu.querySelectorAll('a');
+		menuLinks.forEach(link => {
+			link.addEventListener('click', () => {
+				mobileMenu.classList.add('hidden');
+			});
+		});
+	</script>
+
+
+</body>
+</html>

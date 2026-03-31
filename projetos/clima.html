@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Meteorológico - Aplicativo Profissional de Previsão do Tempo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'weather-blue': '#3b82f6',
+                        'weather-purple': '#8b5cf6',
+                        'weather-orange': '#f97316',
+                        'weather-green': '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .weather-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .weather-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .search-input {
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+        
+        .weather-icon {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-500 via-purple-600 to-indigo-800 text-white">
+    <!-- Cabeçalho -->
+    <header class="container mx-auto px-4 py-6">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-cloud-sun text-3xl"></i>
+                <h1 class="text-2xl font-bold">Painel Meteorológico</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="themeToggle" class="p-2 rounded-full bg-white bg-opacity-20 hover:bg-opacity-30 transition-all duration-200">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="hidden md:flex items-center space-x-2 bg-white bg-opacity-20 px-4 py-2 rounded-full">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="currentLocation">Carregando...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Seção de Busca -->
+        <div class="max-w-2xl mx-auto mb-12 fade-in">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Pesquise por uma cidade..." 
+                    class="search-input w-full px-6 py-4 text-lg rounded-2xl bg-white bg-opacity-90 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                >
+                <button id="searchButton" class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-medium transition-all duration-200">
+                    <i class="fas fa-search mr-2"></i>Pesquisar
+                </button>
+            </div>
+        </div>
+
+        <!-- Tempo Atual -->
+        <div id="currentWeather" class="hidden mb-12">
+            <div class="weather-card bg-white bg-opacity-20 backdrop-blur-lg rounded-3xl p-8 text-center">
+                <div class="mb-4">
+                    <span id="currentCity" class="text-3xl font-bold"></span>
+                    <span id="currentCountry" class="text-xl opacity-80 ml-2"></span>
+                </div>
+                <div class="flex items-center justify-center mb-6">
+                    <img id="currentIcon" src="" alt="Ícone do tempo" class="weather-icon w-24 h-24">
+                    <div class="ml-6">
+                        <div class="text-6xl font-bold" id="currentTemp"></div>
+                        <div class="text-xl opacity-90" id="currentDescription"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <i class="fas fa-wind text-2xl mb-2"></i>
+                        <div class="text-sm opacity-80">Vento</div>
+                        <div id="currentWind" class="font-semibold"></div>
+                    </div>
+                    <div>
+                        <i class="fas fa-tint text-2xl mb-2"></i>
+                        <div class="text-sm opacity-80">Umidade</div>
+                        <div id="currentHumidity" class="font-semibold"></div>
+                    </div>
+                    <div>
+                        <i class="fas fa-compress-alt text-2xl mb-2"></i>
+                        <div class="text-sm opacity-80">Pressão</div>
+                        <div id="currentPressure" class="font-semibold"></div>
+                    </div>
+                    <div>
+                        <i class="fas fa-eye text-2xl mb-2"></i>
+                        <div class="text-sm opacity-80">Visibilidade</div>
+                        <div id="currentVisibility" class="font-semibold"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Previsão por Hora -->
+        <div id="hourlyForecast" class="hidden mb-12">
+            <h2 class="text-2xl font-bold mb-6 text-center">Previsão para 24 Horas</h2>
+            <div class="flex overflow-x-auto pb-4 space-x-4 hide-scrollbar">
+                <div id="hourlyCards" class="flex space-x-4"></div>
+            </div>
+        </div>
+
+        <!-- Previsão de 7 Dias -->
+        <div id="dailyForecast" class="hidden mb-12">
+            <h2 class="text-2xl font-bold mb-6 text-center">Previsão para 7 Dias</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="dailyCards"></div>
+        </div>
+
+        <!-- Gráficos Meteorológicos -->
+        <div id="weatherCharts" class="hidden">
+            <h2 class="text-2xl font-bold mb-6 text-center">Tendências Meteorológicas</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-center">Tendência de Temperatura</h3>
+                    <div class="chart-container">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-center">Umidade e Pressão</h3>
+                    <div class="chart-container">
+                        <canvas id="humidityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estado de Carregamento -->
+        <div id="loading" class="hidden flex justify-center items-center py-12">
+            <div class="loading"></div>
+        </div>
+
+        <!-- Estado de Erro -->
+        <div id="error" class="hidden text-center py-12">
+            <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+            <h3 class="text-2xl font-bold mb-2">Cidade não encontrada</h3>
+            <p class="opacity-80">Por favor, verifique a ortografia e tente novamente.</p>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="container mx-auto px-4 py-8 text-center opacity-80">
+        <p>Dados fornecidos pela API OpenWeatherMap | Desenvolvido por César Mazza</p>
+    </footer>
+
+    <script>
+        // Dados meteorológicos simulados para demonstração
+        const mockWeatherData = {
+            current: {
+                temp: 22,
+                feels_like: 24,
+                humidity: 65,
+                pressure: 1013,
+                wind_speed: 3.6,
+                visibility: 10000,
+                description: "Parcialmente nublado",
+                icon: "02d"
+            },
+            hourly: [
+                { time: "12h", temp: 22, icon: "02d" },
+                { time: "13h", temp: 23, icon: "02d" },
+                { time: "14h", temp: 24, icon: "01d" },
+                { time: "15h", temp: 24, icon: "01d" },
+                { time: "16h", temp: 23, icon: "02d" },
+                { time: "17h", temp: 22, icon: "02d" },
+                { time: "18h", temp: 21, icon: "03n" },
+                { time: "19h", temp: 20, icon: "03n" },
+                { time: "20h", temp: 19, icon: "03n" },
+                { time: "21h", temp: 18, icon: "04n" },
+                { time: "22h", temp: 17, icon: "04n" },
+                { time: "23h", temp: 16, icon: "04n" }
+            ],
+            daily: [
+                { day: "Hoje", high: 24, low: 16, icon: "02d", description: "Parcialmente nublado" },
+                { day: "Amanhã", high: 26, low: 18, icon: "01d", description: "Ensolarado" },
+                { day: "Quarta", high: 22, low: 15, icon: "10d", description: "Chuva leve" },
+                { day: "Quinta", high: 20, low: 14, icon: "11d", description: "Tempestade" },
+                { day: "Sexta", high: 23, low: 16, icon: "02d", description: "Parcialmente nublado" },
+                { day: "Sábado", high: 25, low: 17, icon: "01d", description: "Céu limpo" },
+                { day: "Domingo", high: 21, low: 15, icon: "10d", description: "Chuva" }
+            ]
+        };
+
+        // Elementos do DOM
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const currentLocation = document.getElementById('currentLocation');
+        const currentWeather = document.getElementById('currentWeather');
+        const hourlyForecast = document.getElementById('hourlyForecast');
+        const dailyForecast = document.getElementById('dailyForecast');
+        const weatherCharts = document.getElementById('weatherCharts');
+        const loading = document.getElementById('loading');
+        const error = document.getElementById('error');
+        const themeToggle = document.getElementById('themeToggle');
+
+        // Inicializar com localização padrão
+        window.addEventListener('load', () => {
+            getCurrentLocation();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            searchButton.addEventListener('click', handleSearch);
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleSearch();
+            });
+            
+            themeToggle.addEventListener('click', toggleTheme);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('bg-gradient-to-br');
+            if (document.body.classList.contains('bg-gradient-to-br')) {
+                document.body.className = 'bg-gradient-to-br from-blue-500 via-purple-600 to-indigo-800 text-white';
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.body.className = 'bg-gradient-to-br from-gray-900 via-purple-900 to-violet-900 text-white';
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        }
+
+        function getCurrentLocation() {
+            // Simular obtenção da localização atual
+            currentLocation.textContent = "São Paulo, BR";
+            showWeatherData("São Paulo");
+        }
+
+        function handleSearch() {
+            const city = searchInput.value.trim();
+            if (city) {
+                showLoading();
+                setTimeout(() => {
+                    showWeatherData(city);
+                }, 1000);
+            }
+        }
+
+        function showLoading() {
+            hideAllSections();
+            loading.classList.remove('hidden');
+        }
+
+        function hideAllSections() {
+            currentWeather.classList.add('hidden');
+            hourlyForecast.classList.add('hidden');
+            dailyForecast.classList.add('hidden');
+            weatherCharts.classList.add('hidden');
+            loading.classList.add('hidden');
+            error.classList.add('hidden');
+        }
+
+        function showWeatherData(city) {
+            hideAllSections();
+            
+            // Simular chamada de API com dados simulados
+            if (city.toLowerCase() === "erro") {
+                showError();
+                return;
+            }
+
+            // Atualizar tempo atual
+            document.getElementById('currentCity').textContent = city;
+            document.getElementById('currentCountry').textContent = "BR";
+            document.getElementById('currentTemp').textContent = `${mockWeatherData.current.temp}°C`;
+            document.getElementById('currentDescription').textContent = mockWeatherData.current.description;
+            document.getElementById('currentIcon').src = `https://openweathermap.org/img/wn/${mockWeatherData.current.icon}@2x.png`;
+            document.getElementById('currentWind').textContent = `${mockWeatherData.current.wind_speed} m/s`;
+            document.getElementById('currentHumidity').textContent = `${mockWeatherData.current.humidity}%`;
+            document.getElementById('currentPressure').textContent = `${mockWeatherData.current.pressure} hPa`;
+            document.getElementById('currentVisibility').textContent = `${(mockWeatherData.current.visibility / 1000).toFixed(1)} km`;
+
+            currentWeather.classList.remove('hidden');
+
+            // Atualizar previsão por hora
+            const hourlyCards = document.getElementById('hourlyCards');
+            hourlyCards.innerHTML = '';
+            mockWeatherData.hourly.forEach(hour => {
+                const card = document.createElement('div');
+                card.className = 'bg-white bg-opacity-20 backdrop-blur-lg rounded-2xl p-4 text-center min-w-[120px] fade-in';
+                card.innerHTML = `
+                    <div class="text-sm font-medium mb-2">${hour.time}</div>
+                    <img src="https://openweathermap.org/img/wn/${hour.icon}.png" alt="Tempo" class="w-12 h-12 mx-auto mb-2">
+                    <div class="text-lg font-bold">${hour.temp}°C</div>
+                `;
+                hourlyCards.appendChild(card);
+            });
+            hourlyForecast.classList.remove('hidden');
+
+            // Atualizar previsão diária
+            const dailyCards = document.getElementById('dailyCards');
+            dailyCards.innerHTML = '';
+            mockWeatherData.daily.forEach(day => {
+                const card = document.createElement('div');
+                card.className = 'weather-card bg-white bg-opacity-20 backdrop-blur-lg rounded-2xl p-6 fade-in';
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-semibold text-lg">${day.day}</span>
+                        <img src="https://openweathermap.org/img/wn/${day.icon}.png" alt="Tempo" class="w-10 h-10">
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm opacity-80">${day.description}</span>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-lg font-bold text-red-300">${day.high}°</span>
+                            <span class="text-lg font-bold text-blue-300">${day.low}°</span>
+                        </div>
+                    </div>
+                `;
+                dailyCards.appendChild(card);
+            });
+            dailyForecast.classList.remove('hidden');
+
+            // Criar gráficos
+            createCharts();
+            weatherCharts.classList.remove('hidden');
+        }
+
+        function createCharts() {
+            // Gráfico de Temperatura
+            const tempCtx = document.getElementById('tempChart').getContext('2d');
+            const tempChart = new Chart(tempCtx, {
+                type: 'line',
+                data: {
+                    labels: mockWeatherData.hourly.map(h => h.time),
+                    datasets: [{
+                        label: 'Temperatura (°C)',
+                        data: mockWeatherData.hourly.map(h => h.temp),
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#3b82f6',
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'white'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'white'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'white'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Gráfico de Umidade e Pressão
+            const humidityCtx = document.getElementById('humidityChart').getContext('2d');
+            const humidityChart = new Chart(humidityCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Umidade (%)', 'Pressão (hPa)'],
+                    datasets: [{
+                        label: 'Valores Atuais',
+                        data: [mockWeatherData.current.humidity, mockWeatherData.current.pressure],
+                        backgroundColor: ['#10b981', '#8b5cf6'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'white'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: 'white'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showError() {
+            hideAllSections();
+            error.classList.remove('hidden');
+        }
+
+        // Adicionar estilização personalizada da barra de rolagem
+        const style = document.createElement('style');
+        style.textContent = `
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Pessoal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: "Segoe UI", sans-serif;
+    }
+    header {
+      background: #0d6efd;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 1.4em;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .card { border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .time-slot {
+      padding: 10px; border-radius: 6px; margin-bottom: 5px;
+      cursor: pointer; text-align: center; transition: .2s;
+    }
+    .time-slot.available { background: #d1fae5; border: 1px solid #10b981; color: #065f46; }
+    .time-slot.booked { background: #fee2e2; border: 1px solid #ef4444; color: #991b1b; opacity: .7; cursor: not-allowed; }
+    .time-slot:hover:not(.booked) { background: #34d399; color: white; transform: scale(1.05); }
+    .notification {
+      position: fixed; top: 20px; right: 20px; z-index: 2000;
+      padding: 12px 18px; border-radius: 8px; font-weight: 600;
+      color: white; display: none;
+    }
+    .notification.success { background: #10b981; }
+    .notification.error { background: #ef4444; }
+  </style>
+</head>
+<body>
+  <!-- Notificação -->
+  <div id="notification" class="notification"></div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <i class="fas fa-calendar-check me-2"></i> Agenda Pessoal
+  </header>
+
+  <div class="container py-4">
+    <div class="row">
+      <div class="col-md-8 mb-3">
+        <div class="card">
+          <div class="card-header bg-primary text-white">
+            <i class="fas fa-calendar me-2"></i> Calendário
+          </div>
+          <div class="card-body">
+            <div id="calendar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card mb-3">
+          <div class="card-header bg-success text-white">
+            <i class="fas fa-list me-2"></i> Compromissos do dia
+          </div>
+          <div class="card-body" id="appointmentsList">Selecione uma data no calendário.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Agendamento -->
+  <div class="modal fade" id="appointmentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Novo Compromisso</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Data</label>
+            <input type="text" id="selectedDate" class="form-control" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Horário</label>
+            <input type="time" id="selectedTime" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Descrição</label>
+            <input type="text" id="description" class="form-control" placeholder="Ex: Reunião, academia, médico...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-primary" onclick="saveAppointment()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let calendar;
+    let selectedDate = null;
+    let appointments = JSON.parse(localStorage.getItem('agenda')) || [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const calendarEl = document.getElementById('calendar');
+      calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'pt-br',
+        dateClick: info => showAppointments(info.dateStr),
+      });
+      calendar.render();
+    });
+
+    function showAppointments(dateStr) {
+      selectedDate = dateStr;
+      const container = document.getElementById("appointmentsList");
+      const list = appointments.filter(a => a.date === dateStr);
+
+      container.innerHTML = `
+        <p><strong>Data:</strong> ${formatDate(dateStr)}</p>
+        <button class="btn btn-primary btn-sm mb-3" onclick="openModal('${dateStr}')">
+          <i class="fas fa-plus me-1"></i> Novo compromisso
+        </button>
+      `;
+
+      if (list.length === 0) {
+        container.innerHTML += "<p class='text-muted'>Nenhum compromisso para este dia.</p>";
+      } else {
+        const ul = document.createElement("ul");
+        ul.classList.add("list-group");
+        list.forEach((a, i) => {
+          const li = document.createElement("li");
+          li.classList.add("list-group-item", "d-flex", "justify-content-between", "align-items-center");
+          li.innerHTML = `
+            <span><strong>${a.time}</strong> - ${a.desc}</span>
+            <button class="btn btn-danger btn-sm" onclick="deleteAppointment('${dateStr}', ${i})">
+              <i class="fas fa-trash"></i>
+            </button>
+          `;
+          ul.appendChild(li);
+        });
+        container.appendChild(ul);
+      }
+    }
+
+    function openModal(date) {
+      document.getElementById("selectedDate").value = formatDate(date);
+      document.getElementById("selectedTime").value = "";
+      document.getElementById("description").value = "";
+      new bootstrap.Modal(document.getElementById("appointmentModal")).show();
+    }
+
+    function formatDate(dateStr) {
+      const [y, m, d] = dateStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function saveAppointment() {
+      const date = selectedDate;
+      const time = document.getElementById("selectedTime").value;
+      const desc = document.getElementById("description").value;
+
+      if (!time || !desc) {
+        showNotification("Preencha todos os campos!", "error");
+        return;
+      }
+
+      appointments.push({ date, time, desc });
+      localStorage.setItem("agenda", JSON.stringify(appointments));
+      showNotification("Compromisso salvo!", "success");
+      bootstrap.Modal.getInstance(document.getElementById("appointmentModal")).hide();
+      showAppointments(date);
+    }
+
+    function deleteAppointment(date, index) {
+      const filtered = appointments.filter(a => a.date === date);
+      const toRemove = filtered[index];
+      const newList = appointments.filter(a => a !== toRemove);
+      appointments = newList;
+      localStorage.setItem("agenda", JSON.stringify(appointments));
+      showNotification("Compromisso removido.", "success");
+      showAppointments(date);
+    }
+
+    function showNotification(msg, type="success") {
+      const n = document.getElementById("notification");
+      n.textContent = msg;
+      n.className = `notification ${type}`;
+      n.style.display = "block";
+      setTimeout(() => n.style.display = "none", 2500);
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
